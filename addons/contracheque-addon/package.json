@@ -6,6 +6,9 @@
   "main": "dist/addon.js",
   "keywords": ["wealthfolio", "addon", "contracheque"],
   "license": "MIT",
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild"]
+  },
   "scripts": {
     "build": "vite build",
     "dev": "vite build --watch",
