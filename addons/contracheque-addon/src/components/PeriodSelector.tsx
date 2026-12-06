@@ -33,7 +33,7 @@ export function PeriodSelector({
           <TabsTrigger value="anual">Consolidado Anual</TabsTrigger>
         </TabsList>
       </Tabs>
-      <Select value={competencia} onValueChange={onCompetenciaChange}>
+      <Select value={competencia} onValueChange={(v) => { if (v) onCompetenciaChange(v); }}>
         <SelectTrigger className="w-[220px]">
           <SelectValue placeholder="Competência" />
         </SelectTrigger>

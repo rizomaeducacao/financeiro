@@ -116,7 +116,7 @@ export function LancamentoFormDialog({
           <div>
             <Label>Categoria</Label>
             {tipo === "despesa_consumo" ? (
-              <Select value={categoria} onValueChange={setCategoria}>
+              <Select value={categoria} onValueChange={(v) => setCategoria(v ?? "")}>
                 <SelectTrigger>
                   <SelectValue placeholder="Selecione a categoria" />
                 </SelectTrigger>

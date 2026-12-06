@@ -59,22 +59,20 @@ export function AllocationBlock({ destinacao, accounts, onEdit, onDelete }: Prop
                 onOpenChange={() => toggle(cat.categoria)}
               >
                 <div className="border rounded-lg p-3">
-                  <CollapsibleTrigger asChild>
-                    <button className="w-full flex items-center justify-between text-left">
-                      <div className="flex-1 mr-3">
-                        <div className="flex justify-between text-sm mb-1">
-                          <span className="font-medium">{cat.categoria}</span>
-                          <span>
-                            <AmountDisplay value={cat.total} currency="BRL" /> ·{" "}
-                            {formatarPct(cat.percentualLiquido)} do líquido
-                          </span>
-                        </div>
-                        <Progress value={Math.min(cat.percentualLiquido, 100)} />
+                  <CollapsibleTrigger className="w-full flex items-center justify-between text-left">
+                    <div className="flex-1 mr-3">
+                      <div className="flex justify-between text-sm mb-1">
+                        <span className="font-medium">{cat.categoria}</span>
+                        <span>
+                          <AmountDisplay value={cat.total} currency="BRL" /> ·{" "}
+                          {formatarPct(cat.percentualLiquido)} do líquido
+                        </span>
                       </div>
-                      <ChevronDown
-                        className={`h-4 w-4 shrink-0 transition-transform ${abertas.has(cat.categoria) ? "rotate-180" : ""}`}
-                      />
-                    </button>
+                      <Progress value={Math.min(cat.percentualLiquido, 100)} />
+                    </div>
+                    <ChevronDown
+                      className={`h-4 w-4 shrink-0 transition-transform ${abertas.has(cat.categoria) ? "rotate-180" : ""}`}
+                    />
                   </CollapsibleTrigger>
                   <CollapsibleContent>
                     <div className="mt-3 space-y-2">
