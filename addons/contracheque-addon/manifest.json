@@ -1,0 +1,47 @@
+{
+  "id": "contracheque-addon",
+  "name": "Contracheque",
+  "version": "1.0.0",
+  "description": "Gerencia o contracheque mensal, a carga de impostos/descontos retidos na fonte e a destinação do salário líquido em gastos e aportes.",
+  "author": "rizomaeducacao",
+  "main": "dist/addon.js",
+  "sdkVersion": "3.13.1",
+  "minWealthfolioVersion": "3.13.0",
+  "enabled": true,
+  "contributes": {
+    "routes": [{ "id": "contracheque" }],
+    "links": {
+      "sidebar": [
+        {
+          "id": "contracheque",
+          "route": "contracheque",
+          "label": "Contracheque",
+          "icon": "receipt",
+          "order": 100
+        }
+      ]
+    }
+  },
+  "hostDependencies": {
+    "@tanstack/react-query": "^5.90.0",
+    "@wealthfolio/addon-sdk": "^3.13.1",
+    "@wealthfolio/ui": "^3.13.1",
+    "lucide-react": "^1.70.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "permissions": [
+    {
+      "category": "files",
+      "functions": ["openCsvDialog", "openSaveDialog"],
+      "purpose": "Importar planilhas CSV com proventos, descontos em folha e despesas, e exportar backup CSV dos lançamentos."
+    },
+    {
+      "category": "accounts",
+      "functions": ["getAll"],
+      "purpose": "Listar as contas de investimento cadastradas como referência para destinar a sobra líquida."
+    }
+  ],
+  "keywords": ["wealthfolio", "addon", "contracheque", "salario", "impostos", "orcamento"],
+  "license": "MIT"
+}
