@@ -20,8 +20,16 @@ Addon para o Wealthfolio que gerencia seu **contracheque mensal**, a carga de **
 ## Desenvolvimento
 
 ```bash
+# o .npmrc (ignore-workspace=true) isola o addon do workspace do monorepo
 pnpm install
 pnpm dev:server   # http://localhost:3001 com hot reload
 pnpm type-check
 pnpm bundle       # gera o pacote .zip para instalar no Wealthfolio
+```
+
+Se o pnpm ainda resolver o workspace da raiz, force o isolamento:
+
+```bash
+pnpm install --ignore-workspace
+pnpm bundle --ignore-workspace
 ```
